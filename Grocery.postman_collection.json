@@ -1,0 +1,3300 @@
+{
+  "info": {
+    "_postman_id": "d6b04d21-60ce-4fb1-b60a-524ae86d7796",
+    "name": "Grocery",
+    "description": "# Grocery API - Food Delivery System\n\n## 📋 Project Overview\n\nThe Grocery API is a comprehensive food delivery and online grocery shopping platform that enables users to browse products, manage shopping carts, place orders, and track deliveries. This RESTful API provides all the necessary endpoints to build a full-featured grocery shopping application with support for user authentication, meal browsing, favorites management, smart shopping lists, payment processing, and an AI-powered chatbot assistant.\n\n## ✨ Key Features\n\n- **User Authentication** - Complete auth flow with registration, login, password recovery, and account management\n    \n- **Product Catalog** - Browse meals, categories, subcategories with filtering and search capabilities\n    \n- **Shopping Cart** - Add, update, remove items with real-time cart management\n    \n- **Order Management** - Place orders, view history, track deliveries, and view order details\n    \n- **Favorites** - Save and manage favorite products for quick access\n    \n- **Smart Lists** - Create custom shopping lists for recurring purchases\n    \n- **Address Management** - Store multiple delivery addresses with default selection\n    \n- **Payment Cards** - Securely save and manage payment methods\n    \n- **Notifications** - Real-time notifications with customizable settings\n    \n- **AI Chatbot** - Intelligent assistant for product recommendations and support\n    \n- **Help & Support** - FAQs, policies, contact forms, and app settings\n    \n\n## 🔐 Authentication\n\nThis API uses **Bearer Token Authentication**. After successful login or registration, you'll receive an authentication token that must be included in the `Authorization` header for protected endpoints.\n\n**Header Format:**\n\n```\nAuthorization: Bearer {{token}}\n\n ```\n\nThe collection is pre-configured with Bearer token authentication. Set the `{{token}}` variable in your environment after logging in.\n\n## 🌐 Base URL\n\nAll API endpoints use the `{{base_url}}` environment variable. Set this variable to your API server URL:\n\n```\n{{base_url}} = https://your-api-domain.com\n\n ```\n\n## 📚 Main Modules\n\n### 🔑 Auth\n\nComplete authentication system with user lifecycle management:\n\n- **Register** - Create new user accounts with email/phone verification\n    \n- **Login** - Authenticate users and receive access tokens\n    \n- **Logout** - Invalidate user sessions\n    \n- **Forgot Password** - Request password reset via email/SMS\n    \n- **Verify OTP** - Confirm one-time passwords for security operations\n    \n- **Reset Password** - Set new password after verification\n    \n- **Delete Account** - Permanently remove user account and data\n    \n\n### 🏠 Home\n\nMain discovery and browsing interface:\n\n- **Today's Deals** - Featured daily promotions and discounts\n    \n- **Recommendations** - Personalized meal suggestions based on user preferences\n    \n- **Meals** - Browse all products with advanced filtering (search, category, price range, rating, brand, stock status)\n    \n- **Meal Details** - Detailed product information including nutrition, ingredients, and reviews\n    \n- **Hot Meals** - Trending and popular items\n    \n- **New Products** - Recently added items to the catalog\n    \n- **Daily Best Sells** - Top-selling products\n    \n- **Sliders** - Homepage banner content\n    \n- **Brands** - Browse products by brand\n    \n- **More to Explore** - Curated collections and featured content\n    \n- **Frequency** - Purchase frequency data for smart recommendations\n    \n\n#### Categories\n\nHierarchical product organization:\n\n- **List Categories** - Get all main product categories\n    \n- **Category Details** - Detailed information about specific category\n    \n- **Category Meals** - All products within a category\n    \n\n#### Subcategories\n\nRefined product classification:\n\n- **List Subcategories** - Get all subcategories\n    \n- **Subcategory Details** - Detailed subcategory information\n    \n- **Subcategory Meals** - Products filtered by subcategory\n    \n\n### 🛒 Cart\n\nReal-time shopping cart management:\n\n- **View Cart** - Get current cart contents with totals\n    \n- **Add Item** - Add products to cart with quantity\n    \n- **Update Item** - Modify item quantities or options\n    \n- **Remove Item** - Delete specific items from cart\n    \n- **Clear Cart** - Empty entire cart\n    \n\n### ❤️ Favorites\n\nQuick access to preferred products:\n\n- **View Favorites** - List all favorited items\n    \n- **Toggle Favorite** - Add or remove items from favorites\n    \n\n### 👤 Profile\n\nUser account management:\n\n- **Get Profile** - Retrieve user information and preferences\n    \n- **Update Image** - Upload or change profile picture\n    \n\n### 📍 Addresses\n\nDelivery location management:\n\n- **List Addresses** - View all saved delivery addresses\n    \n- **Create Address** - Add new delivery location\n    \n- **Update Address** - Modify existing address details\n    \n- **View Address** - Get specific address information\n    \n- **Delete Address** - Remove saved address\n    \n- **Set Default** - Mark address as primary delivery location\n    \n\n### 📝 Smart Lists\n\nCustom shopping list functionality:\n\n- **List Smart Lists** - View all created shopping lists\n    \n- **Create List** - Start new shopping list\n    \n- **Update List** - Modify list name or items\n    \n- **View List** - Get specific list details\n    \n- **Delete List** - Remove shopping list\n    \n\n### 🔔 Notifications\n\nUser engagement and updates:\n\n- **View Notifications** - Get all user notifications\n    \n- **Notification Settings** - View current notification preferences\n    \n- **Update Settings** - Customize notification types and delivery methods\n    \n\n### 💬 Chat Bot\n\nAI-powered shopping assistant:\n\n- **Chat** - Interact with AI for product recommendations, order help, and general inquiries\n    \n\n### 📦 Orders\n\nComplete order lifecycle management:\n\n- **Order History** - View past and current orders\n    \n- **Create Order** - Place new order with cart items\n    \n- **Track Order** - Real-time delivery tracking\n    \n- **Order Details** - Detailed information about specific order\n    \n\n### 💳 Saved Cards\n\nPayment method management:\n\n- **List Cards** - View all saved payment methods\n    \n- **Store Card** - Add new payment card (uses Stripe setup intent)\n    \n- **Delete Card** - Remove saved payment method\n    \n\n### 📖 Help & Support\n\nCustomer service and information:\n\n- **FAQs** - Frequently asked questions\n    \n- **Terms and Conditions** - Legal terms of service\n    \n- **Privacy Policy** - Data protection and privacy information\n    \n- **About Us** - Company information\n    \n- **Return Policy** - Product return guidelines\n    \n- **Cookie Policy** - Cookie usage information\n    \n- **Contact Us** - Submit support inquiries\n    \n- **Settings** - App configuration and preferences\n    \n\n## 🚀 Getting Started\n\n### 1\\. Set Up Environment\n\nCreate an environment in Postman and configure these variables:\n\n```\nbase_url = https://your-api-domain.com\ntoken = (will be set after login)\n\n ```\n\n### 2\\. Register or Login\n\n- Use the **Register** endpoint to create a new account, or\n    \n- Use the **Login** endpoint with existing credentials\n    \n- Copy the returned token and save it to the `{{token}}` environment variable\n    \n\n### 3\\. Start Making Requests\n\nWith authentication configured, you can now:\n\n- Browse meals and categories\n    \n- Add items to your cart\n    \n- Manage your profile and addresses\n    \n- Place orders and track deliveries\n    \n\n### 4\\. Example Workflow\n\n1. **Browse Products**: `GET /api/meals` with filters\n    \n2. **Add to Cart**: `POST /api/cart/items` with meal_id and quantity\n    \n3. **Set Delivery Address**: `POST /api/addresses` or select existing\n    \n4. **Place Order**: `POST /api/orders` with cart and address\n    \n5. **Track Delivery**: `GET /api/orders/track`\n    \n\n## 📝 Notes\n\n- All timestamps are in ISO 8601 format\n    \n- Pagination is supported on list endpoints (check individual request documentation)\n    \n- File uploads (profile images) use multipart/form-data\n    \n- Payment processing integrates with Stripe for secure transactions\n    \n- The chatbot uses AI to provide intelligent responses and recommendations\n    \n\n## 🔗 Additional Resources\n\nFor detailed request/response examples, check individual endpoints within each folder. Each request includes sample payloads and expected responses.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "16962412",
+    "_collection_link": "https://go.postman.co/collection/16962412-d6b04d21-60ce-4fb1-b60a-524ae86d7796?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Forgot password",
+          "item": [
+            {
+              "name": "Forgot password",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "identifier",
+                      "value": "abanoubtalaat555@gmail.com",
+                      "description": "required | maybe phone or email",
+                      "type": "text",
+                      "uuid": "a20c43ef-16ba-4d6b-a065-7d10a513e133"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/forgot-password",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "forgot-password"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "verify otp",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "otp",
+                      "value": "1234",
+                      "description": "required",
+                      "type": "text",
+                      "uuid": "a20c43ef-16ba-4d6b-a065-7d10a513e133"
+                    },
+                    {
+                      "key": "identifier",
+                      "value": "abanoubtalaat555@gmail.com",
+                      "description": "maybe phone or email",
+                      "type": "text",
+                      "uuid": "c90b0cae-ec59-4d1e-97c6-ab988184558c"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/verify-otp",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "verify-otp"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "reset password",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "otp",
+                      "value": "1234",
+                      "description": "required",
+                      "type": "text",
+                      "uuid": "a20c43ef-16ba-4d6b-a065-7d10a513e133"
+                    },
+                    {
+                      "key": "identifier",
+                      "value": "abanoubtalaat555@gmail.com",
+                      "description": "maybe email or phone",
+                      "type": "text",
+                      "uuid": "c90b0cae-ec59-4d1e-97c6-ab988184558c"
+                    },
+                    {
+                      "key": "password",
+                      "value": "P@ssword121",
+                      "type": "text",
+                      "uuid": "e02bc0cb-f391-4708-8b1b-91ad2271195e"
+                    },
+                    {
+                      "key": "password_confirmation",
+                      "value": "P@ssword121",
+                      "type": "text",
+                      "uuid": "8c08c969-6b26-4f65-bb0e-7b988035533b"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/reset-password",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "reset-password"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var responseBody = pm.response.json();",
+                  "pm.environment.set('token',responseBody.data.token)"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "username",
+                  "value": "abanoubtalaat",
+                  "description": "required",
+                  "type": "text",
+                  "uuid": "a20c43ef-16ba-4d6b-a065-7d10a513e133"
+                },
+                {
+                  "key": "email",
+                  "value": "abanoubtalaat555@gmail.com",
+                  "description": "required",
+                  "type": "text",
+                  "uuid": "c932305b-9228-4f39-b353-f0a2d8cd7938"
+                },
+                {
+                  "key": "phone",
+                  "value": "+201014636417",
+                  "description": "required",
+                  "type": "text",
+                  "uuid": "276ad6e3-f8bf-4e48-b673-25f7430fea89"
+                },
+                {
+                  "key": "password",
+                  "value": "P@ssword12",
+                  "description": "required",
+                  "type": "text",
+                  "uuid": "711a066e-72bd-4bd9-823c-09e3c9b44560"
+                },
+                {
+                  "key": "password_confirmation",
+                  "value": "P@ssword12",
+                  "description": "required|same for password",
+                  "type": "text",
+                  "uuid": "5dc674d0-e9e5-4022-9f47-c0de1e3be818"
+                },
+                {
+                  "key": "agree_terms",
+                  "value": "1",
+                  "description": "required",
+                  "type": "text",
+                  "uuid": "c245bd15-63b6-4035-8908-ec1839c043fd"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var responseBody = pm.response.json();",
+                  "pm.environment.set('token',responseBody.data.token)"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "login",
+                  "value": "abanoubtalaat555@gmail.com",
+                  "description": "required",
+                  "type": "text",
+                  "uuid": "a20c43ef-16ba-4d6b-a065-7d10a513e133"
+                },
+                {
+                  "key": "password",
+                  "value": "P@ssword121",
+                  "type": "text",
+                  "uuid": "22d6956a-18b0-4a6b-b844-2644f68a13d0"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete account",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "abanoub",
+                  "type": "text",
+                  "uuid": "1521dae8-f881-4398-8597-da2756771bd7"
+                },
+                {
+                  "key": "email",
+                  "value": "abanoub@gmail.com",
+                  "type": "text",
+                  "uuid": "1101cc55-7883-48e9-82f4-ce2574c66246"
+                },
+                {
+                  "key": "subject",
+                  "value": "the order not good",
+                  "type": "text",
+                  "uuid": "4795ad92-2e71-42ad-b762-eddd7ecb05ab"
+                },
+                {
+                  "key": "message",
+                  "value": "please solve this problem",
+                  "type": "text",
+                  "uuid": "0c2d6697-4675-4903-a443-3a84978a7ace"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/delete-account",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "delete-account"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "change-password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "current_password",
+                  "value": "P@ssword12",
+                  "type": "text",
+                  "uuid": "534c7b9d-c604-4547-a9cb-4c39107ef0a9"
+                },
+                {
+                  "key": "password",
+                  "value": "change-password",
+                  "type": "text",
+                  "uuid": "b125b985-c484-449c-b297-dd7606452259"
+                },
+                {
+                  "key": "password_confirmation",
+                  "value": "change-password",
+                  "type": "text",
+                  "uuid": "5d953e65-d9d8-4ca1-8541-16440afec95a"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/change-password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "change-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Google login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "id_token",
+                  "value": "google_id_token_here",
+                  "description": "Google ID token from client",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/google",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "google"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Home",
+      "item": [
+        {
+          "name": "categories",
+          "item": [
+            {
+              "name": "categories",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": []
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/categories",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "categories"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "details of category",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": []
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/categories/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "categories",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "category meals",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/categories/1/meals",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "categories",
+                    "1",
+                    "meals"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Subcategory",
+          "item": [
+            {
+              "name": "subcategories",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/subcategories",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subcategories"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "subcategories details",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/subcategories/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subcategories",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "subcategories meals",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/subcategories/1/meals",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subcategories",
+                    "1",
+                    "meals"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "today's deals",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{base_url}}/api/meals/today",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "meals",
+                "today"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "recommendations",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{base_url}}/api/meals/recommendations",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "meals",
+                "recommendations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Meals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/meals?search=fresh&category_id=2&subcategory_id=2&featured=1&in_stock=1&min_price=10&max_price=20&min_rating=3&brand=Premium",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "meals"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "fresh"
+                },
+                {
+                  "key": "category_id",
+                  "value": "2"
+                },
+                {
+                  "key": "subcategory_id",
+                  "value": "2"
+                },
+                {
+                  "key": "featured",
+                  "value": "1"
+                },
+                {
+                  "key": "in_stock",
+                  "value": "1"
+                },
+                {
+                  "key": "min_price",
+                  "value": "10"
+                },
+                {
+                  "key": "max_price",
+                  "value": "20"
+                },
+                {
+                  "key": "min_rating",
+                  "value": "3"
+                },
+                {
+                  "key": "brand",
+                  "value": "Premium"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Meal details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/meals/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "meals",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "hot meals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/meals/hot",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "meals",
+                "hot"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "new product",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/new-products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "new-products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Daily best sells",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/best-sells",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "best-sells"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "sliders in header",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/sliders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sliders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "brands",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/brands",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "brands"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "more to explore",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/more-to-explore",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "more-to-explore"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "frequency",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/frequency",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "frequency"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        {
+          "name": "cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cart?delivery_type=delivery",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ],
+              "query": [
+                {
+                  "key": "delivery_type",
+                  "value": "delivery",
+                  "description": "optional: delivery | pickup for shipping preview"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "meal_id",
+                  "value": "1",
+                  "type": "text",
+                  "uuid": "f13f9e29-af3d-42df-8949-42591aa4e6c0"
+                },
+                {
+                  "key": "quantity",
+                  "value": "1",
+                  "type": "text",
+                  "uuid": "a07ab3fa-8990-4ab7-88c5-55c00b89c284"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/cart/items",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart",
+                "items"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update item",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "quantity",
+                  "value": "3",
+                  "type": "text",
+                  "uuid": "001d0f3f-e718-49cb-a7fc-6f58238f9b00"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/cart/items/3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart",
+                "items",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "remove item from cart",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cart/items/3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart",
+                "items",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "clear all cart",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cart/clear",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart",
+                "clear"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Favorite",
+      "item": [
+        {
+          "name": "favorites",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/favorites",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "favorites"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "toggle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/favorites/1/toggle",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "favorites",
+                "1",
+                "toggle"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check favorite",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/favorites/1/check",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "favorites",
+                "1",
+                "check"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove favorite",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/favorites/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "favorites",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Get profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "9df542ea-9c8d-4ea4-bb17-564cd2ee227a",
+                  "src": "/Users/abanoubtalaat/Downloads/tac.png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/profile/image",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "profile",
+                "image"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "abanoub0",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "abanoub",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "talaat",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "abanoubtalaat555@gmail.com",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "+201018191919",
+                  "type": "text"
+                },
+                {
+                  "key": "country_code",
+                  "value": "+20",
+                  "type": "text"
+                },
+                {
+                  "key": "preferred_languages[0]",
+                  "value": "ar",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/profile/info",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "profile",
+                "info"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete image",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/profile/image",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "profile",
+                "image"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Sessions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/profile/sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "profile",
+                "sessions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Revoke Session",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/profile/sessions/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "profile",
+                "sessions",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Addresses delivery",
+      "item": [
+        {
+          "name": "index",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "9df542ea-9c8d-4ea4-bb17-564cd2ee227a",
+                  "src": "/Users/abanoubtalaat/Downloads/tac.png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/addresses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "addresses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "store",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "full_name",
+                  "type": "text",
+                  "uuid": "9df542ea-9c8d-4ea4-bb17-564cd2ee227a",
+                  "value": "شارع الحرية - القاهرة العظمي - مصر ام الدنيا"
+                },
+                {
+                  "key": "phone",
+                  "value": "+201014636418",
+                  "type": "text",
+                  "uuid": "6c32609f-5a88-4d71-8f2e-0f9510055f78"
+                },
+                {
+                  "key": "street_address",
+                  "value": "العظمة",
+                  "type": "text",
+                  "uuid": "5a4b5449-ffbf-4445-b047-1c9c9218c889"
+                },
+                {
+                  "key": "city",
+                  "value": "القاهرة",
+                  "type": "text",
+                  "uuid": "e7c8b2bf-9315-4922-a6b3-44826304a254"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/addresses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "addresses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "full_name",
+                  "type": "text",
+                  "uuid": "9df542ea-9c8d-4ea4-bb17-564cd2ee227a",
+                  "value": "شارع الحرية - القاهرة العظمي - مصر ام الدنيا"
+                },
+                {
+                  "key": "phone",
+                  "value": "+201014636418",
+                  "type": "text",
+                  "uuid": "6c32609f-5a88-4d71-8f2e-0f9510055f78"
+                },
+                {
+                  "key": "street_address",
+                  "value": "العظمة",
+                  "type": "text",
+                  "uuid": "5a4b5449-ffbf-4445-b047-1c9c9218c889"
+                },
+                {
+                  "key": "city",
+                  "value": "القاهرة",
+                  "type": "text",
+                  "uuid": "e7c8b2bf-9315-4922-a6b3-44826304a254"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/addresses/3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "addresses",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "show",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/addresses/3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "addresses",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/addresses/3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "addresses",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "set default",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/addresses/3/set-default",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "addresses",
+                "3",
+                "set-default"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Smart list",
+      "item": [
+        {
+          "name": "index",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/smart-lists",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "smart-lists"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "store",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "first lists",
+                  "description": "required",
+                  "type": "text",
+                  "uuid": "cd23c6d5-e31a-4cf4-b895-432d40a2b009"
+                },
+                {
+                  "key": "description",
+                  "value": "description of smart list",
+                  "description": "optional",
+                  "type": "text",
+                  "uuid": "e05f04dc-1cf8-4436-8bbd-e72bb9c2328d"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "2e9a4e7e-fecb-4c9e-b2c2-e311e8fa60ef",
+                  "src": "/Users/abanoubtalaat/Downloads/WhatsApp Image 2026-01-09 at 10.20.35 PM.jpeg"
+                },
+                {
+                  "key": "meal_ids[0]",
+                  "value": "1",
+                  "type": "text",
+                  "uuid": "f1f32deb-74fa-41b6-b908-0853467d9f94"
+                },
+                {
+                  "key": "meal_ids[1]",
+                  "value": "2",
+                  "type": "text",
+                  "uuid": "a447474b-0950-46da-b6ed-dbf17751930d"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/smart-lists",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "smart-lists"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "first lists",
+                  "description": "required",
+                  "type": "text",
+                  "uuid": "cd23c6d5-e31a-4cf4-b895-432d40a2b009"
+                },
+                {
+                  "key": "description",
+                  "value": "description of smart list",
+                  "description": "optional",
+                  "type": "text",
+                  "uuid": "e05f04dc-1cf8-4436-8bbd-e72bb9c2328d"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "2e9a4e7e-fecb-4c9e-b2c2-e311e8fa60ef",
+                  "src": "/Users/abanoubtalaat/Downloads/WhatsApp Image 2026-01-09 at 10.20.35 PM.jpeg"
+                },
+                {
+                  "key": "meal_ids[0]",
+                  "value": "1",
+                  "type": "text",
+                  "uuid": "f1f32deb-74fa-41b6-b908-0853467d9f94"
+                },
+                {
+                  "key": "meal_ids[1]",
+                  "value": "2",
+                  "type": "text",
+                  "uuid": "a447474b-0950-46da-b6ed-dbf17751930d"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/smart-lists/10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "smart-lists",
+                "10"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "first lists",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "description of smart list",
+                  "type": "text"
+                },
+                {
+                  "key": "meal_ids[0]",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "meal_ids[1]",
+                  "value": "2",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/smart-lists/11",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "smart-lists",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "show",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "{{base_url}}/api/smart-lists/11",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "smart-lists",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add meal to list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "meal_id",
+                  "value": "1",
+                  "description": "required",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/smart-lists/11/meals",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "smart-lists",
+                "11",
+                "meals"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove meal from list",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/smart-lists/11/meals/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "smart-lists",
+                "11",
+                "meals",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Notifications settings",
+      "item": [
+        {
+          "name": "notification-settings",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "{{base_url}}/api/notification-settings",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "notification-settings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update notification category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "enabled",
+                  "value": "1",
+                  "description": "1 or 0",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/notification-settings/category/order_delivery",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "notification-settings",
+                "category",
+                "order_delivery"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update notification settings",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "order_confirmation",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "c6cfc8ce-2a0e-4822-8bc7-3906d8d9ac70"
+                },
+                {
+                  "key": "order_shipped",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "7b5a0ec7-9027-476d-8b7d-89ddafc8fa19"
+                },
+                {
+                  "key": "delivery_updates",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "b1868cb5-b475-4051-bd84-c68d29d8f891"
+                },
+                {
+                  "key": "out_of_stock_alerts",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "59ad1332-d88d-4651-91ca-cb5a62489792"
+                },
+                {
+                  "key": "weekly_discounts",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "9189ea3f-2d6a-403f-ace8-fbcc25a38597"
+                },
+                {
+                  "key": "exclusive_member_offers",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "2a5fead7-f9f8-4b95-b3f9-7ed72c849395"
+                },
+                {
+                  "key": "seasonal_campaigns",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "38c21ffb-d73a-458c-aa7b-9da1cec2d2eb"
+                },
+                {
+                  "key": "cart_reminders",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "5c3e6119-4037-436e-ae9a-23b2e648aa94"
+                },
+                {
+                  "key": "payment_billing",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "189c0f6b-f4b8-45c1-a4ce-3c452bb69988"
+                },
+                {
+                  "key": "email_notifications",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "8f27acaf-7251-4611-a461-067d60aefba0"
+                },
+                {
+                  "key": "push_notifications",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "e85b0302-19df-4df3-be68-91b81773046f"
+                },
+                {
+                  "key": "sms_notifications",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "b384ab72-6bf7-4728-a2f8-bc53b8029d1b"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/notification-settings",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "notification-settings"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Notifications",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "order_confirmation",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "c6cfc8ce-2a0e-4822-8bc7-3906d8d9ac70"
+                },
+                {
+                  "key": "order_shipped",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "7b5a0ec7-9027-476d-8b7d-89ddafc8fa19"
+                },
+                {
+                  "key": "delivery_updates",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "b1868cb5-b475-4051-bd84-c68d29d8f891"
+                },
+                {
+                  "key": "out_of_stock_alerts",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "59ad1332-d88d-4651-91ca-cb5a62489792"
+                },
+                {
+                  "key": "weekly_discounts",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "9189ea3f-2d6a-403f-ace8-fbcc25a38597"
+                },
+                {
+                  "key": "exclusive_member_offers",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "2a5fead7-f9f8-4b95-b3f9-7ed72c849395"
+                },
+                {
+                  "key": "seasonal_campaigns",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "38c21ffb-d73a-458c-aa7b-9da1cec2d2eb"
+                },
+                {
+                  "key": "cart_reminders",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "5c3e6119-4037-436e-ae9a-23b2e648aa94"
+                },
+                {
+                  "key": "payment_billing",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "189c0f6b-f4b8-45c1-a4ce-3c452bb69988"
+                },
+                {
+                  "key": "email_notifications",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "8f27acaf-7251-4611-a461-067d60aefba0"
+                },
+                {
+                  "key": "push_notifications",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "e85b0302-19df-4df3-be68-91b81773046f"
+                },
+                {
+                  "key": "sms_notifications",
+                  "value": "0",
+                  "type": "text",
+                  "uuid": "b384ab72-6bf7-4728-a2f8-bc53b8029d1b"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/notifications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "notifications"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Notifications with resources",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/notifications/with-resources", "host": ["{{base_url}}"], "path": ["api", "notifications", "with-resources"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Notification stats",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/notifications/stats", "host": ["{{base_url}}"], "path": ["api", "notifications", "stats"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Unread count",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/notifications/unread-count", "host": ["{{base_url}}"], "path": ["api", "notifications", "unread-count"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Recent notifications",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/notifications/recent", "host": ["{{base_url}}"], "path": ["api", "notifications", "recent"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Notification by id",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/notifications/1", "host": ["{{base_url}}"], "path": ["api", "notifications", "1"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Mark as read",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/notifications/1/read", "host": ["{{base_url}}"], "path": ["api", "notifications", "1", "read"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Mark as unread",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/notifications/1/unread", "host": ["{{base_url}}"], "path": ["api", "notifications", "1", "unread"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Delete notification",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/notifications/1", "host": ["{{base_url}}"], "path": ["api", "notifications", "1"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Mark all as read",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/notifications/mark-all-read", "host": ["{{base_url}}"], "path": ["api", "notifications", "mark-all-read"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Delete multiple",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "body": {"mode": "urlencoded", "urlencoded": [{"key": "ids[]", "value": "1", "type": "text"}, {"key": "ids[]", "value": "2", "type": "text"}]},
+            "url": {"raw": "{{base_url}}/api/notifications/delete-multiple", "host": ["{{base_url}}"], "path": ["api", "notifications", "delete-multiple"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Clear all",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/notifications/clear-all", "host": ["{{base_url}}"], "path": ["api", "notifications", "clear-all"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Notifications by type",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/notifications/type/order_delivery", "host": ["{{base_url}}"], "path": ["api", "notifications", "type", "order_delivery"]}
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Chat bot",
+      "item": [
+        {
+          "name": "chat bot",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "question",
+                  "value": "which best meals for me if like meat",
+                  "type": "text",
+                  "uuid": "69064ef8-8aa2-4c54-abcf-977dd06990a7"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/chatbot",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "chatbot"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Chat history",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/chatbot/history", "host": ["{{base_url}}"], "path": ["api", "chatbot", "history"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Chat suggestions",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/chatbot/suggestions", "host": ["{{base_url}}"], "path": ["api", "chatbot", "suggestions"]}
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Order",
+      "item": [
+        {
+          "name": "history",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "store",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "payment_method",
+                  "value": "card",
+                  "description": "cash_on_delivery or card",
+                  "type": "text",
+                  "uuid": "37ddb5db-ea2c-4844-93e7-cdc99b8a255d"
+                },
+                {
+                  "key": "delivery_type",
+                  "value": "delivery",
+                  "description": "delivery or pickup",
+                  "type": "text",
+                  "uuid": "88536065-a591-4297-b92d-5ec152f6e7a4"
+                },
+                {
+                  "key": "address_id",
+                  "value": "4",
+                  "type": "text",
+                  "uuid": "12e482b1-a5eb-4846-b36c-a0a50cc429a8"
+                },
+                {
+                  "key": "amount",
+                  "value": "5.97",
+                  "type": "text",
+                  "uuid": "68d91512-1767-4308-855d-9f22a02205dd"
+                },
+                {
+                  "key": "payment_method_id",
+                  "value": "pm_1So6brKcWzfJufI6ulgS8ubL",
+                  "description": "required if payment method is card",
+                  "type": "text",
+                  "uuid": "4e4e7c7b-68a2-46f6-8ebe-5c16e0aeec39"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "track",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/orders/track",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "track"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "order details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/orders/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Saved cards",
+      "item": [
+        {
+          "name": "list",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "login",
+                  "value": "abanoubtalaat555@gmail.com",
+                  "description": "required",
+                  "type": "text",
+                  "uuid": "a20c43ef-16ba-4d6b-a065-7d10a513e133"
+                },
+                {
+                  "key": "password",
+                  "value": "P@ssword12",
+                  "type": "text",
+                  "uuid": "22d6956a-18b0-4a6b-b844-2644f68a13d0"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/cards",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cards"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "store",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "login",
+                  "value": "abanoubtalaat555@gmail.com",
+                  "description": "required",
+                  "type": "text",
+                  "uuid": "a20c43ef-16ba-4d6b-a065-7d10a513e133"
+                },
+                {
+                  "key": "password",
+                  "value": "P@ssword12",
+                  "type": "text",
+                  "uuid": "22d6956a-18b0-4a6b-b844-2644f68a13d0"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/setup-intent?",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "setup-intent"
+              ],
+              "query": [
+                {
+                  "key": null,
+                  "value": null,
+                  "description": "to save a new card data, use this cliensecret to call api \n\n\nhttps://api.stripe.com/v1/setup_intents/seti_1So6bJKcWzfJufI6zaOJPTYN/confirm\n",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Charge saved card",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "payment_method_id",
+                  "value": "pm_xxx",
+                  "description": "Stripe payment method ID",
+                  "type": "text"
+                },
+                {
+                  "key": "amount",
+                  "value": "10.00",
+                  "description": "Amount to charge",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/charge-card",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "charge-card"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cards/pm_1So6brKcWzfJufI6ulgS8ubL",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cards",
+                "pm_1So6brKcWzfJufI6ulgS8ubL"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Help & Support or links that existing in footer",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/health", "host": ["{{base_url}}"], "path": ["api", "health"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Pages index",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/pages", "host": ["{{base_url}}"], "path": ["api", "pages"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Important pages",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/pages/important", "host": ["{{base_url}}"], "path": ["api", "pages", "important"]}
+          },
+          "response": []
+        },
+        {
+          "name": "FAQs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/faqs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "faqs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "terms and condiations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pages/slug/terms-and-conditions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pages",
+                "slug",
+                "terms-and-conditions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "privacy-policy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pages/slug/privacy-policy",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pages",
+                "slug",
+                "privacy-policy"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "About gerocry",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pages/slug/about-us",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pages",
+                "slug",
+                "about-us"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "contact us",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "abanoub",
+                  "type": "text",
+                  "uuid": "1521dae8-f881-4398-8597-da2756771bd7"
+                },
+                {
+                  "key": "email",
+                  "value": "abanoub@gmail.com",
+                  "type": "text",
+                  "uuid": "1101cc55-7883-48e9-82f4-ce2574c66246"
+                },
+                {
+                  "key": "subject",
+                  "value": "the order not good",
+                  "type": "text",
+                  "uuid": "4795ad92-2e71-42ad-b762-eddd7ecb05ab"
+                },
+                {
+                  "key": "message",
+                  "value": "please solve this problem",
+                  "type": "text",
+                  "uuid": "0c2d6697-4675-4903-a443-3a84978a7ace"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/contact",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "contact"
+              ]
+            },
+            "description": "# Contact Us / Support Form Submission\n\n## Overview\n\nThis endpoint allows users to submit contact forms or support requests to the application. When a user fills out the contact form (typically found in the footer or help section), this API processes and stores their message for the support team to review and respond to.\n\n## Endpoint Details\n\n**HTTP Method:** `POST`  \n**Endpoint Path:** `/api/contact`  \n**Full URL:** `{{base_url}}/api/contact`\n\n## Request Headers\n\n| Header | Value | Required | Description |\n|--------|-------|----------|-------------|\n| `Accept` | `application/json` | Yes | Specifies that the client expects a JSON response |\n\n## Request Body Parameters\n\nThe request body should be sent as `multipart/form-data` with the following fields:\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `name` | string | Yes | The user's full name |\n| `email` | string | Yes | The user's email address (must be valid email format) |\n| `subject` | string | Yes | The subject or topic of the contact message |\n| `message` | string | Yes | The detailed message content from the user |\n\n### Example Request Body\n\n```\nname: John Doe\nemail: john.doe@example.com\nsubject: Issue with order delivery\nmessage: I have not received my order yet. Order ID: #12345. Please help.\n```\n\n## Response Format\n\n### Success Response (201 Created)\n\nWhen the contact form is successfully submitted, the API returns a `201 Created` status code with the following JSON structure:\n\n```json\n{\n  \"message\": \"Thank you for your message. We will get back to you soon.\",\n  \"data\": {\n    \"id\": 149,\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"phone\": null,\n    \"subject\": \"Issue with order delivery\",\n    \"message\": \"I have not received my order yet. Order ID: #12345. Please help.\",\n    \"status\": null,\n    \"admin_notes\": null,\n    \"created_at\": \"2026-01-11 23:04:17\",\n    \"human_date\": \"1 second ago\"\n  }\n}\n```\n\n### Response Fields\n\n| Field | Type | Description |\n|-------|------|-------------|\n| `message` | string | Confirmation message for the user |\n| `data.id` | integer | Unique identifier for the submitted contact request |\n| `data.name` | string | The submitted name |\n| `data.email` | string | The submitted email address |\n| `data.phone` | string/null | Phone number (if provided, otherwise null) |\n| `data.subject` | string | The message subject |\n| `data.message` | string | The message content |\n| `data.status` | string/null | Current status of the request (null when newly created) |\n| `data.admin_notes` | string/null | Internal notes from support team (null initially) |\n| `data.created_at` | string | Timestamp when the request was created |\n| `data.human_date` | string | Human-readable relative time (e.g., \"1 second ago\") |\n\n## Example Use Case\n\nA customer visits the grocery e-commerce website and has a question about their recent order. They navigate to the \"Contact Us\" page in the footer, fill out the form with their name, email, subject (\"Order inquiry\"), and a detailed message about their issue. Upon submission, this endpoint processes the request, stores it in the database, and returns a confirmation with a unique ID that can be used to track the support request.\n\n## Authentication\n\nBased on the current implementation, this endpoint appears to be **publicly accessible** and does not require authentication. This allows any visitor to the website to submit contact forms without needing to log in, which is standard practice for customer support forms.\n\n## Notes\n\n- All four parameters (name, email, subject, message) are required for successful submission\n- The email field should contain a valid email address format\n- The response includes a `human_date` field that provides user-friendly relative timestamps\n- The `status` and `admin_notes` fields are initially null and are populated by the support team when they process the request\n- This endpoint is part of the Help & Support section typically found in the application footer"
+          },
+          "response": [
+            {
+              "name": "contact us",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "abanoub",
+                      "type": "text",
+                      "uuid": "1521dae8-f881-4398-8597-da2756771bd7"
+                    },
+                    {
+                      "key": "email",
+                      "value": "abanoub@gmail.com",
+                      "type": "text",
+                      "uuid": "1101cc55-7883-48e9-82f4-ce2574c66246"
+                    },
+                    {
+                      "key": "subject",
+                      "value": "the order not good",
+                      "type": "text",
+                      "uuid": "4795ad92-2e71-42ad-b762-eddd7ecb05ab"
+                    },
+                    {
+                      "key": "message",
+                      "value": "please solve this problem",
+                      "type": "text",
+                      "uuid": "0c2d6697-4675-4903-a443-3a84978a7ace"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/contact",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "contact"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.27"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 11 Jan 2026 21:04:17 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "60"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "60"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Thank you for your message. We will get back to you soon.\",\n    \"data\": {\n        \"id\": 149,\n        \"name\": \"abanoub\",\n        \"email\": \"abanoub@gmail.com\",\n        \"phone\": null,\n        \"subject\": \"the order not good\",\n        \"message\": \"please solve this problem\",\n        \"status\": null,\n        \"admin_notes\": null,\n        \"created_at\": \"2026-01-11 23:04:17\",\n        \"human_date\": \"1 second ago\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "return policy",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pages/slug/return-policy",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pages",
+                "slug",
+                "return-policy"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "return policy Copy",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pages/slug/cookie-policy",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pages",
+                "slug",
+                "cookie-policy"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "settings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/settings",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "settings"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "# Help & Support - Footer Links\n\n## Overview\n\nThis folder contains all API endpoints related to help, support, and informational content typically displayed in the application footer. These endpoints provide access to static pages, FAQs, contact functionality, and application settings that help users understand policies, get support, and navigate legal information.\n\n## Purpose\n\nThese endpoints serve several key purposes:\n- **Legal Compliance**: Provide access to terms, privacy policy, and cookie policy\n- **Customer Support**: Enable users to access FAQs and contact support\n- **Information Pages**: Deliver static content about the company and policies\n- **Configuration**: Retrieve application settings for the frontend\n\n## Endpoints\n\n| Method | Endpoint | Description |\n|--------|----------|-------------|\n| GET | `/api/faqs` | Retrieve frequently asked questions and answers |\n| GET | `/api/pages/slug/terms-and-conditions` | Get terms and conditions page content |\n| GET | `/api/pages/slug/privacy-policy` | Get privacy policy page content |\n| GET | `/api/pages/slug/about-us` | Get about us page content |\n| POST | `/api/contact` | Submit a contact form or support request |\n| GET | `/api/pages/slug/return-policy` | Get return policy page content |\n| GET | `/api/pages/slug/cookie-policy` | Get cookie policy page content |\n| GET | `/api/settings` | Retrieve application settings and configuration |\n\n## Authentication\n\nMost endpoints in this folder are **publicly accessible** and do not require authentication, as they provide general information that should be available to all users. The contact form endpoint may require authentication depending on your implementation.\n\n## Common Use Cases\n\n1. **Footer Navigation**: Populate footer links with legal and informational pages\n2. **Help Center**: Display FAQs to assist users with common questions\n3. **Contact Support**: Allow users to submit support requests or inquiries\n4. **Legal Compliance**: Display required legal documents (privacy, terms, cookies)\n5. **App Configuration**: Load settings for frontend display and behavior\n\n## Response Format\n\nAll GET endpoints for pages return content in a structured format, typically including:\n- Page title\n- Content body (HTML or Markdown)\n- Metadata (last updated, slug, etc.)\n\nThe FAQs endpoint returns a collection of question-answer pairs, while the settings endpoint provides key-value configuration data.\n\n## Notes\n\n- Page content is retrieved using slug-based routing (`/api/pages/slug/{slug}`)\n- Content may support multiple languages depending on API implementation\n- The contact endpoint accepts form data and may send email notifications\n- Settings endpoint may be cached on the frontend for performance\n- All page content should be sanitized before rendering in the UI"
+    },
+    {
+      "name": "Special notes",
+      "item": [
+        {
+          "name": "index",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/special-notes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "special-notes"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Offers",
+      "item": [
+        {
+          "name": "index",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/offers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "offers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Featured offers",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/offers/featured", "host": ["{{base_url}}"], "path": ["api", "offers", "featured"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Validate offer",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/offers/validate?code=SAVE10", "host": ["{{base_url}}"], "path": ["api", "offers", "validate"], "query": [{"key": "code", "value": "SAVE10", "description": "offer code"}]}
+          },
+          "response": []
+        },
+        {
+          "name": "Offer by code",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json", "type": "text"}],
+            "url": {"raw": "{{base_url}}/api/offers/SAVE10", "host": ["{{base_url}}"], "path": ["api", "offers", "SAVE10"]}
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "index",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/dashboard",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "dashboard"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payment",
+      "item": [
+        {
+          "name": "History",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "{{base_url}}/api/payments/history",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "history"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Receipt",
+      "item": [
+        {
+          "name": "Receipt",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "{{base_url}}/api/payments/receipt/{order_id}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "receipt",
+                "{order_id}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Invoice",
+      "item": [
+        {
+          "name": "invoice",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "{{base_url}}/api/payments/invoice/{order_id}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "invoice",
+                "{order_id}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
